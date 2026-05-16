@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpendWise | Login & Sign Up</title>
+    <meta name="description" content="Sign in or create an account for SpendWise, the ultimate personal expense tracker.">
+    <meta name="keywords" content="expense tracker, finance, budget, manage money, spendwise login">
+    <meta name="author" content="SpendWise">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #a855f7;
+            --accent: #ec4899;
+            --bg: #0f0f1a;
+            --card-bg: rgba(255,255,255,0.06);
+            --border: rgba(255,255,255,0.1);
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            background-image: url('funny_bg.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            color: var(--text);
+        }
+
+        /* Animated background blobs */
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: float 8s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .blob-1 { width: 500px; height: 500px; background: var(--primary); top: -150px; left: -100px; animation-delay: 0s; }
+        .blob-2 { width: 400px; height: 400px; background: var(--secondary); bottom: -100px; right: -80px; animation-delay: 3s; }
+        .blob-3 { width: 300px; height: 300px; background: var(--accent); top: 50%; left: 50%; animation-delay: 6s; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.05); }
+            66% { transform: translate(-20px, 20px) scale(0.95); }
+        }
+
+        .login-wrapper {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 440px;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: #161632;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 24px;
+            padding: 48px 40px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.08);
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .logo-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 18px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 32px rgba(99,102,241,0.4);
+        }
+
+        .logo-title {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-subtitle {
+            font-size: 14px;
+            color: var(--muted);
+            margin-top: 6px;
+        }
+
+        .tabs {
+            display: flex;
+            background: rgba(255,255,255,0.06);
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 28px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 9px;
+            color: var(--muted);
+            transition: all 0.3s ease;
+            border: none;
+            background: none;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: 0 4px 12px rgba(99,102,241,0.4);
+        }
+
+        .form-section { display: none; }
+        .form-section.active { display: block; }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--muted);
+            margin-bottom: 8px;
+            letter-spacing: 0.3px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 16px;
+            pointer-events: none;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            background: #1a1a38;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 12px;
+            padding: 13px 14px 13px 42px;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            color: #f1f5f9;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            background: #1e1e48;
+            box-shadow: 0 0 0 3px rgba(99,102,241,0.2);
+        }
+
+        input::placeholder { color: #4a5568; }
+
+        .btn-primary {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 8px;
+            box-shadow: 0 4px 20px rgba(99,102,241,0.4);
+            letter-spacing: 0.3px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(99,102,241,0.5);
+        }
+
+        .btn-primary:active { transform: translateY(0); }
+
+        .error-msg {
+            background: rgba(239,68,68,0.1);
+            border: 1px solid rgba(239,68,68,0.3);
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-size: 13px;
+            color: #fca5a5;
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        .success-msg {
+            background: rgba(16,185,129,0.1);
+            border: 1px solid rgba(16,185,129,0.3);
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-size: 13px;
+            color: #6ee7b7;
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: var(--muted);
+            text-align: center;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        .hint a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .lang-select {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #1c1c3a;
+            border: 1px solid rgba(255,255,255,0.14);
+            color: #f1f5f9;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            outline: none;
+            z-index: 100;
+        }
+
+        .lang-select option { background: #1a1a38; color: #f1f5f9; }
+
+        @media (max-width: 480px) {
+            .login-card { padding: 36px 24px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <select class="lang-select" id="language-select">
+        <option value="en">🌐 English</option>
+        <option value="hi">🇮🇳 हिंदी (Hindi)</option>
+        <option value="te">🇮🇳 తెలుగు (Telugu)</option>
+        <option value="ta">🇮🇳 தமிழ் (Tamil)</option>
+        <option value="zh">🇨🇳 中文 (Chinese)</option>
+        <option value="ja">🇯🇵 日本語 (Japanese)</option>
+        <option value="es">🇪🇸 Español</option>
+        <option value="fr">🇫🇷 Français</option>
+        <option value="de">🇩🇪 Deutsch</option>
+        <option value="pt">🇧🇷 Português</option>
+        <option value="ru">🇷🇺 Русский</option>
+        <option value="ar">🇸🇦 العربية</option>
+        <option value="ko">🇰🇷 한국어</option>
+    </select>
+
+    <div class="login-wrapper">
+        <div class="login-card">
+            <div class="logo-section">
+                <div class="logo-icon">💰</div>
+                <div class="logo-title">SpendWise</div>
+                <div class="logo-subtitle" id="subtitle-text" data-i18n="subtitle">Your smart expense tracker</div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" id="tab-login" onclick="switchTab('login')" data-i18n="tab-login">Sign In</button>
+                <button class="tab" id="tab-register" onclick="switchTab('register')" data-i18n="tab-register">Sign Up</button>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <div class="form-section active" id="login-section">
+                <div class="error-msg" id="login-error"></div>
+                <div class="form-group">
+                    <label data-i18n="email-label">Email Address</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">✉️</span>
+                        <input type="email" id="login-email" placeholder="Enter your email" data-i18n-placeholder="email-ph" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="pwd-label">Password</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🔒</span>
+                        <input type="password" id="login-password" placeholder="Enter your password" data-i18n-placeholder="pwd-ph" required>
+                    </div>
+                </div>
+                <button class="btn-primary" id="btn-login" onclick="handleLogin()" data-i18n="btn-login">Sign In →</button>
+                <div class="hint" id="login-hint">
+                    Default: <strong>admin@spendwise.com</strong> / <strong>admin123</strong><br>
+                    Or register a new account above.
+                </div>
+            </div>
+
+            <!-- REGISTER FORM -->
+            <div class="form-section" id="register-section">
+                <div class="error-msg" id="register-error"></div>
+                <div class="success-msg" id="register-success"></div>
+                <div class="form-group">
+                    <label data-i18n="name-label">Full Name</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">👤</span>
+                        <input type="text" id="reg-name" placeholder="Your full name" data-i18n-placeholder="name-ph" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="email-label">Email Address</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">✉️</span>
+                        <input type="email" id="reg-email" placeholder="Enter your email" data-i18n-placeholder="email-ph" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="pwd-label">Password</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🔒</span>
+                        <input type="password" id="reg-password" placeholder="Create a password (min 6 chars)" data-i18n-placeholder="reg-pwd-ph" required>
+                    </div>
+                </div>
+                <button class="btn-primary" id="btn-register" onclick="handleRegister()" data-i18n="btn-register">Create Account →</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Default admin account
+        const DEFAULT_USER = { email: 'admin@spendwise.com', password: 'admin123', name: 'Admin' };
+
+        // TRANSLATIONS
+        const loginTranslations = {
+            en: {
+                "subtitle": "Your smart expense tracker", "tab-login": "Sign In", "tab-register": "Sign Up",
+                "email-label": "Email Address", "pwd-label": "Password", "name-label": "Full Name",
+                "btn-login": "Sign In →", "btn-register": "Create Account →",
+                "email-ph": "Enter your email", "pwd-ph": "Enter your password", "name-ph": "Your full name",
+                "reg-pwd-ph": "Create a password (min 6 chars)",
+                "hint": "Default: <strong>admin@spendwise.com</strong> / <strong>admin123</strong><br>Or register a new account above.",
+                "err-fill": "⚠️ Please fill in both fields.", "err-invalid": "❌ Invalid email or password. Please try again.",
+                "err-reg-fill": "⚠️ Please fill in all fields.", "err-pwd-len": "⚠️ Password must be at least 6 characters.",
+                "err-email-exist": "⚠️ An account with this email already exists.", "succ-reg": "✅ Account created! You can now sign in."
+            },
+            hi: {
+                "subtitle": "आपका स्मार्ट खर्च ट्रैकर", "tab-login": "साइन इन करें", "tab-register": "साइन अप करें",
+                "email-label": "ईमेल पता", "pwd-label": "पासवर्ड", "name-label": "पूरा नाम",
+                "btn-login": "साइन इन करें →", "btn-register": "खाता बनाएं →",
+                "email-ph": "अपना ईमेल दर्ज करें", "pwd-ph": "अपना पासवर्ड दर्ज करें", "name-ph": "आपका पूरा नाम",
+                "reg-pwd-ph": "एक पासवर्ड बनाएं (कम से कम 6 वर्ण)",
+                "hint": "डिफ़ॉल्ट: <strong>admin@spendwise.com</strong> / <strong>admin123</strong><br>या ऊपर नया खाता पंजीकृत करें।",
+                "err-fill": "⚠️ कृपया दोनों फ़ील्ड भरें।", "err-invalid": "❌ अमान्य ईमेल या पासवर्ड। कृपया पुनः प्रयास करें।",
+                "err-reg-fill": "⚠️ कृपया सभी फ़ील्ड भरें।", "err-pwd-len": "⚠️ पासवर्ड कम से कम 6 वर्णों का होना चाहिए।",
+                "err-email-exist": "⚠️ इस ईमेल के साथ एक खाता पहले से मौजूद है।", "succ-reg": "✅ खाता बन गया! अब आप साइन इन कर सकते हैं।"
+            },
+            te: {
+                "subtitle": "మీ స్మార్ట్ ఖర్చు ట్రాకర్", "tab-login": "సైన్ ఇన్ చేయండి", "tab-register": "సైన్ అప్ చేయండి",
+                "email-label": "ఈమెయిల్ చిరునామా", "pwd-label": "పాస్‌వర్డ్", "name-label": "పూర్తి పేరు",
+                "btn-login": "సైన్ ఇన్ చేయండి →", "btn-register": "ఖాతాను సృష్టించండి →",
+                "email-ph": "మీ ఇమెయిల్ నమోదు చేయండి", "pwd-ph": "మీ పాస్‌వర్డ్ నమోదు చేయండి", "name-ph": "మీ పూర్తి పేరు",
+                "reg-pwd-ph": "పాస్‌వర్డ్ సృష్టించండి (కనీసం 6 అక్షరాలు)",
+                "hint": "డిఫాల్ట్: <strong>admin@spendwise.com</strong> / <strong>admin123</strong><br>లేదా పైన కొత్త ఖాతాను నమోదు చేయండి.",
+                "err-fill": "⚠️ దయచేసి రెండు ఫీల్డ్‌లను పూరించండి.", "err-invalid": "❌ చెల్లని ఇమెయిల్ లేదా పాస్‌వర్డ్. దయచేసి మళ్లీ ప్రయత్నించండి.",
+                "err-reg-fill": "⚠️ దయచేసి అన్ని ఫీల్డ్‌లను పూరించండి.", "err-pwd-len": "⚠️ పాస్‌వర్డ్ కనీసం 6 అక్షరాలు ఉండాలి.",
+                "err-email-exist": "⚠️ ఈ ఇమెయిల్‌తో ఖాతా ఇప్పటికే ఉనికిలో ఉంది.", "succ-reg": "✅ ఖాతా సృష్టించబడింది! మీరు ఇప్పుడు సైన్ ఇన్ చేయవచ్చు."
+            },
+            ta: {
+                "subtitle": "உங்கள் ஸ்மார்ட் செலவு டிராக்கர்", "tab-login": "உள்நுழைக", "tab-register": "பதிவு செய்க",
+                "email-label": "மின்னஞ்சல் முகவரி", "pwd-label": "கடவுச்சொல்", "name-label": "முழு பெயர்",
+                "btn-login": "உள்நுழைக →", "btn-register": "கணக்கை உருவாக்கு →",
+                "email-ph": "உங்கள் மின்னஞ்சலை உள்ளிடவும்", "pwd-ph": "உங்கள் கடவுச்சொல்லை உள்ளிடவும்", "name-ph": "உங்கள் முழு பெயர்",
+                "reg-pwd-ph": "கடவுச்சொல்லை உருவாக்கு (குறைந்தபட்சம் 6 எழுத்துக்கள்)",
+                "hint": "இயல்புநிலை: <strong>admin@spendwise.com</strong> / <strong>admin123</strong><br>அல்லது மேலே புதிய கணக்கை பதிவு செய்க.",
+                "err-fill": "⚠️ தயவுசெய்து இரண்டு புலங்களையும் நிரப்பவும்.", "err-invalid": "❌ தவறான மின்னஞ்சல் அல்லது கடவுச்சொல். மீண்டும் முயற்சிக்கவும்.",
+                "err-reg-fill": "⚠️ தயவுசெய்து அனைத்து புலங்களையும் நிரப்பவும்.", "err-pwd-len": "⚠️ கடவுச்சொல் குறைந்தது 6 எழுத்துகள் இருக்க வேண்டும்.",
+                "err-email-exist": "⚠️ இந்த மின்னஞ்சலுடன் ஒரு கணக்கு ஏற்கனவே உள்ளது.", "succ-reg": "✅ கணக்கு உருவாக்கப்பட்டது! நீங்கள் இப்போது உள்நுழையலாம்."
+            }
+        };
+
+        // Fallback to English for languages without explicit translation here
+        const getTrans = (lang, key) => loginTranslations[lang] ? loginTranslations[lang][key] : loginTranslations['en'][key];
+
+        function applyLanguage(lang) {
+            localStorage.setItem('sw_language', lang);
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                const val = getTrans(lang, key);
+                if (val) el.innerHTML = val;
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                const val = getTrans(lang, key);
+                if (val) el.placeholder = val;
+            });
+            const hintEl = document.getElementById('login-hint');
+            if (hintEl) hintEl.innerHTML = getTrans(lang, 'hint') || loginTranslations['en']['hint'];
+            
+            // clear error messages when switching languages to avoid confusion
+            hideErrors();
+        }
+
+        const langSelect = document.getElementById('language-select');
+        if (langSelect) {
+            const currentLang = localStorage.getItem('sw_language') || 'en';
+            langSelect.value = currentLang;
+            applyLanguage(currentLang);
+            langSelect.addEventListener('change', e => applyLanguage(e.target.value));
+        }
+
+        function getUsers() {
+            return JSON.parse(localStorage.getItem('sw_users') || '[]');
+        }
+
+        function saveUsers(users) {
+            localStorage.setItem('sw_users', JSON.stringify(users));
+        }
+
+        // Ensure default user exists
+        let users = getUsers();
+        if (!users.find(u => u.email === DEFAULT_USER.email)) {
+            users.push(DEFAULT_USER);
+            saveUsers(users);
+        }
+
+        function switchTab(tab) {
+            document.getElementById('login-section').classList.toggle('active', tab === 'login');
+            document.getElementById('register-section').classList.toggle('active', tab === 'register');
+            document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+            document.getElementById('tab-register').classList.toggle('active', tab === 'register');
+            hideErrors();
+        }
+
+        function hideErrors() {
+            ['login-error', 'register-error', 'register-success'].forEach(id => {
+                document.getElementById(id).style.display = 'none';
+            });
+        }
+
+        function showError(id, msgKey) {
+            const el = document.getElementById(id);
+            const lang = localStorage.getItem('sw_language') || 'en';
+            el.textContent = getTrans(lang, msgKey);
+            el.style.display = 'block';
+        }
+
+        function showSuccess(id, msgKey) {
+            const el = document.getElementById(id);
+            const lang = localStorage.getItem('sw_language') || 'en';
+            el.textContent = getTrans(lang, msgKey);
+            el.style.display = 'block';
+        }
+
+        function handleLogin() {
+            hideErrors();
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+
+            if (!email || !password) {
+                showError('login-error', 'err-fill');
+                return;
+            }
+
+            const users = getUsers();
+            const user = users.find(u => u.email === email && u.password === password);
+
+            if (user) {
+                localStorage.setItem('sw_loggedIn', 'true');
+                localStorage.setItem('sw_currentUser', JSON.stringify(user));
+                window.location.href = 'index.html';
+            } else {
+                showError('login-error', 'err-invalid');
+            }
+        }
+
+        function handleRegister() {
+            hideErrors();
+            const name = document.getElementById('reg-name').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const password = document.getElementById('reg-password').value;
+
+            if (!name || !email || !password) {
+                showError('register-error', 'err-reg-fill');
+                return;
+            }
+
+            if (password.length < 6) {
+                showError('register-error', 'err-pwd-len');
+                return;
+            }
+
+            const users = getUsers();
+            if (users.find(u => u.email === email)) {
+                showError('register-error', 'err-email-exist');
+                return;
+            }
+
+            users.push({ name, email, password });
+            saveUsers(users);
+            showSuccess('register-success', 'succ-reg');
+            document.getElementById('reg-name').value = '';
+            document.getElementById('reg-email').value = '';
+            document.getElementById('reg-password').value = '';
+            setTimeout(() => switchTab('login'), 1500);
+        }
+
+        // Enter key support
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const loginActive = document.getElementById('login-section').classList.contains('active');
+                if (loginActive) handleLogin();
+                else handleRegister();
+            }
+        });
+
+        // Redirect if already logged in
+        if (localStorage.getItem('sw_loggedIn') === 'true') {
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
